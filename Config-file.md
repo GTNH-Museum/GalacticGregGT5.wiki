@@ -1,6 +1,6 @@
 - This document is WiP, and has not been corrected for typos or anything yet
 
-GGreg (GalacticGreg) for GT5 uses a totally different approach, and a much more complex config file than before.
+This GGreg (GalacticGreg) overhaul for GT5 uses a totally different approach, and a much more complex config file than before.
 It still doesn't have its own config file, which means everything is done within GT5's "WorldGeneration.cfg".
 
 First things first, if you just install GGreg by itself, it will only provide functions to populate the end, in particular, the "EndAsteroids". The End-Island is done by GT, *not* by GGreg.
