@@ -67,7 +67,7 @@ they can and will spawn everywhere from 0-255 (If enabled in that dimension of c
 If set to true, no ores will generate on the asteroid's shell
 
 
-### Loot chests
+## Loot chests
 **LootChestChance**
 The chance per asteroid to generate a loot chest. Note that *this* value ranges from 0 to 1000, which means if you set 50 here, it will
 be a 5% chance *per asteroid*. The loot chest will randomly spawn somewhere *in* the asteroid. it will never be visible from the outside,
@@ -101,12 +101,22 @@ The number of items to generate in the chests
 If set to true, the chest will contain a random amount of items between 1 and LootChestItemCount.
 
 
-### Special config values
+## Special config values
 There is an option in the API to generate asteroids in normal dimensions, like the floating islands from tinkers construct.
 If you happen to have such a dimension, the following additional config values will appear:
+
 **OreGenMaxY**
 The maximum Y-Level for the OreVein-Generator to do its work. Keep below FloatingAsteroidMinY to avoid oreveins overwriting floating asteroids
 
 **FloatingAsteroidMinY**
 The minimum Y-Level for asteroids to be generated. Asteroids wont overwrite existing blocks, but they might cause 
 strange looking "there is something stuck in that mountain" structures. Always keep this at least +1 above OreGenMaxY!
+
+
+## Orevein config
+The regular ore-veins (And small ores) will have one boolean flag for each dimension that has been defined via the GGreg API. The name is composed like this:
+
+B:[modname]_[dimensionname]_false=false
+
+This means that every new dimension that will be added to your modpack, won't spawn or generate any ores;
+You have to enable those manually.
