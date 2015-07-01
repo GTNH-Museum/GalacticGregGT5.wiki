@@ -36,45 +36,45 @@ The maximum size the asteroid can have
 The probability (chance) that an asteroid will spawn. The higher this number is,
 the less frequent asteroids will appear
 
-**BaseOreChance**
+**SpecialBlockChance**
+(Only used if at least one special block has been defined)
+Chance in percent for every block to become a "special block". These blocks can/must be defined via the GGreg API
+
+**orespawn: BaseOreChance**
 (Only used if at least one OreVein is enabled)
 The base chance for every block of the asteroid to become an ore block of the primary/secondary group.
 The value is in percent
 
-**PrimaryToRareOreOffset**
+**orespawn: PrimaryToRareOreOffset**
 (Only used if at least one OreVein is enabled)
 The offset from BaseOreChance for every block of the asteroid to become an ore block of the sporadic around/inbetween group.
 If you set BaseOreChance to 5, and PrimaryToRareOreOffset to 2, every block will have a 7% chance to become an ore block of either 
 sporadic around/inbetween (50/50)
 
-**SpecialBlockChance**
-(Only used if at least one special block has been defined)
-Chance in percent for every block to become a "special block". These blocks can/must be defined via the GGreg API
-
-**SmallOreChance**
+**orespawn: SmallOreChance**
 (Only used if GenerateSmallOres=true)
 Obviously what this does. Chance is in percent (0-100)
 
-**GenerateSmallOres**
+**orespawn: GenerateSmallOres**
 Defines wheter small ores shall spawn on asteroids
 
-**ObeyHeightLimits**
+**orespawn: ObeyHeightLimits**
 (Only used if GenerateSmallOres=true)
 If set to true, the small ores will only spawn in their defined min/max heights. If set to false,
 they can and will spawn everywhere from 0-255 (If enabled in that dimension of course)
 
-**OresOnlyInsideAsteroids**
+**orespawn: OresOnlyInsideAsteroids**
 If set to true, no ores will generate on the asteroid's shell
 
 
 ## Loot chests
-**LootChestChance**
+**loot: LootChestChance**
 The chance per asteroid to generate a loot chest. Note that *this* value ranges from 0 to 1000, which means if you set 50 here, it will
 be a 5% chance *per asteroid*. The loot chest will randomly spawn somewhere *in* the asteroid. it will never be visible from the outside,
 and you need some kind of luck, or mine the whole asteroid to find the chests (if one has been generated).
 Set to 0 to disable loot chests
 
-**LootChestTable**
+**loot: LootChestTable**
 (Only used if LootChestChance is > 0)
 The loot-table that shall be used to generate items. Valid values are:
 
@@ -92,11 +92,11 @@ The loot-table that shall be used to generate items. Valid values are:
 If any other number is used, it will default back to 1 (Mineshaft Corridor)
 
 
-**LootChestItemCount**
+**loot: LootChestItemCount**
 (Only used if LootChestChance is > 0)
 The number of items to generate in the chests
 
-**RandomizeLootItemCount**
+**loot: RandomizeLootItemCount**
 (Only used if LootChestChance is > 0)
 If set to true, the chest will contain a random amount of items between 1 and LootChestItemCount.
 
@@ -105,10 +105,10 @@ If set to true, the chest will contain a random amount of items between 1 and Lo
 There is an option in the API to generate asteroids in normal dimensions, like the floating islands from tinkers construct.
 If you happen to have such a dimension, the following additional config values will appear:
 
-**OreGenMaxY**
+**floating: OreGenMaxY**
 The maximum Y-Level for the OreVein-Generator to do its work. Keep below FloatingAsteroidMinY to avoid oreveins overwriting floating asteroids
 
-**FloatingAsteroidMinY**
+**floating: FloatingAsteroidMinY**
 The minimum Y-Level for asteroids to be generated. Asteroids wont overwrite existing blocks, but they might cause 
 strange looking "there is something stuck in that mountain" structures. Always keep this at least +1 above OreGenMaxY!
 
