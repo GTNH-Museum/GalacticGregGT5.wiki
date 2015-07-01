@@ -52,14 +52,10 @@ If you set BaseOreChance to 5, and PrimaryToRareOreOffset to 2, every block will
 sporadic around/inbetween (50/50)
 
 **orespawn: SmallOreChance**
-(Only used if GenerateSmallOres=true)
-Obviously what this does. Chance is in percent (0-100)
-
-**orespawn: GenerateSmallOres**
-Defines wheter small ores shall spawn on asteroids
+Obviously what this does. Chance is in percent (0-100). Set to 0 to disable small ores
 
 **orespawn: ObeyHeightLimits**
-(Only used if GenerateSmallOres=true)
+(Only used if SmallOreChance > 0)
 If set to true, the small ores will only spawn in their defined min/max heights. If set to false,
 they can and will spawn everywhere from 0-255 (If enabled in that dimension of course)
 
