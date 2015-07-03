@@ -60,6 +60,9 @@ The minimum size the asteroid can have
 **SizeMax**
 The maximum size the asteroid can have
 
+** A note about the size **
+The default generator will generate simple ellipsoid-shaped asteroids. The **diameter** of these asteroids will be randomly selected between (10+SizeMin) and (10+SizeMax). That means, SizeMin=10 | SizeMax=15 will generate asteroids between 20 and 25 blocks in diameter. Don't go up too far with SizeMax, it may cause OutOfMemory errors
+
 **Probability**
 The probability (chance) that an asteroid will spawn. The higher this number is,
 the less frequent asteroids will appear
