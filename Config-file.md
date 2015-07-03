@@ -5,21 +5,48 @@ It still doesn't have its own config file, which means everything is done within
 
 First things first, if you just install GGreg by itself, it will only provide functions to populate the end, in particular, the "EndAsteroids". The End-Island is done by GT, *not* by GGreg.
 
-There are a few global config settings, these can be found on top of WorldGeneration.cfg, under the section "galacticgreg":
+There are a few global config settings, these can be found in GalacticGreg/GalacticGreg.cfg:
 
 ## Section debug
-**B:PrintDebugMessagesToFMLLog_false**
+**PrintDebugMessagesToFMLLog**
 This will print debug messages to your forge logfile. It's not recommended to enable this on a server, as it might cause a lot of spamming
 
-**B:PrintTraceMessagesToFMLLog_false=false**
+**PrintTraceMessagesToFMLLog=false**
 If you want to know what's happening behind the scenes, you should enable this. But be warned: This can, and will, cause logfiles beyond 100mb within minutes. You have been warned 
 
-**B:ProfileOreGeneration_false=false**
+**ProfileOreGen**
 If enabled, it will meassure the time of every asteroid/orevein generation cycle in every dimension. You can get the results either by setting B:PrintDebugMessagesToFMLLog_false to true, or ingame with /ggregprofiler
 
-**B:ReportOreGenFailures_false=false**
+**ReportOreGenFailures**
 If something goes wrong with the oregen, you can enable error logs for that (Todo: add examples)
 
+**QuietMode**
+If you don't want any info-messages from GGreg, set this to true. You'll only see warnings, fatal errors and errors on the console and in your logfile
+
+## Section extras
+**CustomLootChest**
+If you wish to use your own chest as loot-chest in asteroids, you can specify it here. The only requirement is that the target block must implement the IInventory Interface. For example, if you happen to have AE2 installed, try this: **S:CustomLootChest=appliedenergistics2:tile.BlockSkyChest**
+
+**EnableAEExportCommand**
+If set to true, the /exportae command will be available ingame. Will only work if AE2 is installed, obvisously
+(Function is WiP; 03.07.2015)
+
+**LootChestsEnabled**
+Enables/disables the dungeon-chest generator system for asteroids. New config values will be generated in the *WorldGeneration.cfg* if set to true. 
+
+**SchematicsEnabled**
+Enable the experimental Schematics-handler to spawn exported schematics in dimensions. Doesn't do anything yet, but is required for the AEExport command to work (Function is WiP; 03.07.2015)
+
+## Section buildinmods
+This section lets you enable/disable the build-in Dimension-definitions for some mods. If you don't like the way they are defined, just disable them and register those in your own mod. (Hint: You probably should take a look at ModRegisterer.java)
+
+## Section main
+**IHaveConfiguredEverything**
+If you forget to set this to true, GGreg will not load anything, and won't alter the existing WorldGeneration.cfg. This was added to make sure people will read the Wiki instead of just updating GGreg, and complaining about "IT DUN WORK, HALP" afterwards
+
+
+# GregTech/WorldGeneration.cfg
+The following settings can be found in GregTech's worldgeneration config. They are dynamically generated, depending on how many mods/dimensions you register 
 
 ## Section asteroids
 This section will be populated with the config blocks for each dimension, grouped by mod.
