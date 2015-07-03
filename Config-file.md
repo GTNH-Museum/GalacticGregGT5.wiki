@@ -1,11 +1,12 @@
 - This document is WiP, and has not been corrected for typos or anything yet
 
 This GGreg (GalacticGreg) overhaul for GT5 uses a totally different approach, and a much more complex config file than before.
-It still doesn't have its own config file, which means everything is done within GT5's "WorldGeneration.cfg".
 
-First things first, if you just install GGreg by itself, it will only provide functions to populate the end, in particular, the "EndAsteroids". The End-Island is done by GT, *not* by GGreg.
+First things first, if you just install GGreg by itself, it will try to register GalacticCraft GalacticCraft-Planets, GalaxySpace and the EndAsteroid module. If you don't have/want some or all of these, just disable them.
 
-There are a few global config settings, these can be found in GalacticGreg/GalacticGreg.cfg:
+
+# GalacticGreg.cfg
+The following config sections/values can be found in GalacticGreg/GalacticGreg.cfg
 
 ## Section debug
 **PrintDebugMessagesToFMLLog**
